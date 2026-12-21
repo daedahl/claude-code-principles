@@ -56,7 +56,7 @@ So pick the boundary by what's at stake. What must never happen needs a mechanis
 
 ### 9. Coaching Beats Silent Blocking
 
-A hook that blocks an action decides only that the action doesn't happen. What the agent does next is still its own judgment, and a silent block gives that judgment nothing to work with. Claude is trained to deliver, so a silent block on a raw `git commit` sends the agent looking for a different path: staging manually, trying alternate syntax, eventually committing by a route the hook never anticipated, so the block fails at the one thing it was for. "Blocked: commits go through /commit, which examines the diff and follows project conventions" names the intended path, and the agent takes it without trial and error. Where no intended path exists, the reason does the coaching: "Blocked: force-pushing rewrites history others have already pulled" closes the whole class, so the agent stops and asks instead of trying `--force-with-lease`. The block is still deterministic; the coaching just makes it useful.
+A hook that blocks an action decides only that the action doesn't happen. What the agent does next is still its own judgment, and a silent block gives that judgment nothing to work with. Claude is trained to deliver, so a silent block on a raw `git commit` sends the agent looking for a different path: staging manually, trying alternate syntax, eventually committing by a route the hook never anticipated, so the block fails at the one thing it was for. "Blocked: commits go through /commit, which examines the diff and follows project conventions" names the intended path, and the agent finds it without trial and error. Where no intended path exists, coaching is just as important: "Blocked: force-pushing rewrites history others have already pulled" closes the whole class, so the agent stops and asks instead of trying `--force-with-lease`. The block is still deterministic; the coaching just makes it useful.
 
 ### 10. Guard the Cliffs, Not the Road
 
@@ -174,4 +174,4 @@ Every guardrail is written against a specific failure of a specific model, and w
 
 *Feedback and corrections welcome via [issues](https://github.com/daedahl/claude-code-principles/issues).*
 
-*v2.1 · © Dave Figueroa · [CC BY 4.0](LICENSE)*
+*v2.2 · © Dave Figueroa · [CC BY 4.0](LICENSE)*
